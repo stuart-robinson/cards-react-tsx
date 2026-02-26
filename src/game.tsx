@@ -68,10 +68,10 @@ const setupGame = (): GameState => {
   };
 
   // If player starts with Blackjack, dealer must play immediately
-  const playerScore = calculateHandScore(initialState.playerHand);
-  if (playerScore === 21) {
-    return playerStands(initialState);
-  }
+  // const playerScore = calculateHandScore(initialState.playerHand);
+  // if (playerScore === 21) {
+  //   return playerStands(initialState);
+  // }
 
   return initialState;
 };
