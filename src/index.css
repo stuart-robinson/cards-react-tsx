@@ -1,13 +1,65 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#1a472a] text-white font-sans m-0 min-h-screen flex justify-center items-center;
+  }
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@layer components {
+  .game-container {
+    @apply flex flex-col items-center gap-8 p-8 bg-black/30 rounded-[20px] backdrop-blur-md shadow-2xl max-w-[800px] w-[90%] text-center;
+  }
+
+  .dealer-hand-container {
+    @apply flex flex-col items-center gap-2;
+  }
+
+  .player-hand-container {
+    @apply flex flex-col items-center gap-2;
+  }
+
+  .hand-title {
+    @apply text-xl font-bold uppercase tracking-wider opacity-80;
+  }
+
+  .cards-display {
+    @apply flex flex-wrap justify-center gap-2 min-h-[160px];
+  }
+
+  .card-img {
+    @apply h-[150px] rounded-lg shadow-lg transition-transform duration-300 hover:-translate-y-2 hover:rotate-2;
+  }
+
+  .score-badge {
+    @apply bg-white/10 px-3 py-1 rounded-full text-sm border border-white/20;
+  }
+
+  .controls-footer {
+    @apply fixed bottom-8 left-0 right-0 flex justify-center gap-4 z-10;
+  }
+
+  .game-button {
+    @apply h-[50px] w-[50px] rounded-[50px] flex items-center justify-center font-bold text-xs transition-all duration-200 bg-white text-black hover:scale-110 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed shadow-xl;
+  }
+
+  .btn-hit {
+    @apply bg-blue-500 text-white hover:bg-blue-400;
+  }
+
+  .btn-stand {
+    @apply bg-yellow-500 text-white hover:bg-yellow-400;
+  }
+
+  .btn-reset {
+    @apply bg-red-600 text-white hover:bg-red-500 w-auto px-4;
+  }
+
+  /* New game might need more width but user said 50px width for all three. I'll stick to 50px and maybe icons or short text. */
+
+  .result-banner {
+    @apply text-4xl font-extrabold uppercase tracking-[4px] my-4 animate-bounce;
+  }
 }

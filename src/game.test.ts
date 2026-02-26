@@ -99,6 +99,25 @@ describe("The player actions", () => {
     );
   });
 
+
+  test("When the player hits blackjack, the dealer must play the hand still if their hand is less than 16", () => {
+    const initialGameState = setupGame();
+    initialGameState.playerHand = [
+      { suit: CardSuit.Clubs, rank: CardRank.Ace },
+      { suit: CardSuit.Clubs, rank: CardRank.Jack },
+    ];
+    initialGameState.dealerHand = [
+      { suit: CardSuit.Clubs, rank: CardRank.Three },
+      { suit: CardSuit.Clubs, rank: CardRank.Eight },
+    ];
+
+    const newGameState = playerStands(initialGameState);
+
+    expect(newGameState.dealerHand.length).toBe(
+      initialGameState.dealerHand.length + 1
+    );
+  });
+
   test("When the player 'Stands' and the dealers score is 17 or more the dealer does not take another card", () => {
     const initialGameState = setupGame();
     initialGameState.dealerHand = [
@@ -190,4 +209,4 @@ describe("Determining the winner", () => {
     expect(determineGameResult(game)).toBe("draw");
   });
 });
-export {};
+export { };
